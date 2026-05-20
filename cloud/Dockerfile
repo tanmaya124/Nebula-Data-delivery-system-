@@ -25,8 +25,6 @@ RUN rustup default nightly
 COPY . .
 
 # Build python bindings for token library
-RUN maturin build --manifest-path anonymous-tokens-lib/Cargo.toml --release --out ./anonymous_tokens_lib
-RUN pip install --no-cache-dir anonymous_tokens_lib/anonymous_tokens_lib*.whl
 
 # Expose the port the app runs on
 EXPOSE $SERVER_PORT
@@ -51,3 +49,4 @@ CMD if [ "$SERVER_MODE" = "provider" ] ; then \
         fi \
     fi
 
+COPY tokenlib_mock.py /app/tokenlib.py
